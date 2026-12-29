@@ -105,9 +105,13 @@ def remove_higher_difficulty_methods(self : GloverWorld, check_methods : list[Ac
         case DifficultyLogic.option_hard_tricks:
             difficulty_cutoff = 2
     for each_method in check_methods:
-        #Difficulty Logic
+        #Remove power ball methods when power ball isn't in logic
+        if "Power Ball" in each_method.required_items and not (self.options.include_power_ball or self.options.starting_ball.value == 4):
+            continue
+        #Only add Difficulty Logic in the correct range
         if each_method.difficulty <= difficulty_cutoff:
             out_methods.append(each_method)
+        #UT adds glitched logic one difficulty step above
         if self.using_ut and each_method.difficulty == difficulty_cutoff + 1:
             ool_method = copy.deepcopy(each_method)
             ool_method.required_items.append(self.glitches_item_name)
